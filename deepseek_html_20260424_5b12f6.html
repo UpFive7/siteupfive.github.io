@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UpFive7 Soluções Digitais</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #C8F135;
+    --lime-dark: #9DC219;
+    --dark: #0D0D0D;
+    --dark2: #141414;
+    --dark3: #1C1C1C;
+    --mid: #2A2A2A;
+    --text: #F0EDE6;
+    --muted: #888880;
+    --accent: #FF5C3A;
+    --accent2: #3AF5C0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    mix-blend-mode: normal;
+  }
+  nav::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.9) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-logo span { color: var(--lime); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lime); }
+  .nav-cta {
+    background: var(--lime);
+    color: var(--dark);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-cta:hover { background: #d4f54a; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,241,53,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,241,53,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.25;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 600px; height: 600px; background: var(--lime); top: -200px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; background: var(--accent); bottom: -100px; left: 200px; animation-delay: -4s; }
+  .orb3 { width: 300px; height: 300px; background: var(--accent2); top: 30%; left: -50px; animation-delay: -8s; }
+
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.08); }
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--lime);
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: -3px;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--lime);
+    font-weight: 700;
+  }
+  .hero-title .stroke {
+    -webkit-text-stroke: 1.5px var(--text);
+    color: transparent;
+  }
+
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 60px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 360px;
+    line-height: 1.7;
+  }
+  .hero-desc strong { color: var(--text); font-weight: 400; }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--lime);
+    color: var(--dark);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,241,53,0.3); }
+  .btn-ghost {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+
+  .hero-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: var(--dark2);
+    overflow: hidden;
+    padding: 16px 0;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .marquee-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SOBRE */
+  .sobre {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .sobre-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 20px;
+  }
+  .sobre-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 28px;
+  }
+  .sobre-title em { font-style: italic; color: var(--lime); }
+  .sobre-text {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .sobre-text strong { color: var(--text); font-weight: 400; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--mid);
+  }
+  .stat-card {
+    background: var(--dark2);
+    padding: 32px 28px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--lime);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* SERVIÇOS */
+  .servicos {
+    padding: 120px 48px;
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+  }
+  .servicos::before {
+    content: 'SERVIÇOS';
+    position: absolute;
+    font-family: 'Syne', sans-serif;
+    font-size: 200px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.02);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+  .section-title em { font-style: italic; color: var(--lime); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--mid);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--dark2);
+    padding: 40px 36px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--lime);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: var(--dark3); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(200,241,53,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+    font-size: 20px;
+  }
+  .service-num {
+    position: absolute;
+    top: 36px; right: 36px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.15);
+    letter-spacing: 0.1em;
+  }
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+  .service-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 24px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+
+  /* PORTFÓLIO */
+  .portfolio {
+    padding: 120px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 2px;
+    background: var(--mid);
+    margin-top: 64px;
+  }
+  .proj {
+    background: var(--dark3);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .proj:hover .proj-overlay { opacity: 1; }
+  .proj-1 { grid-column: 1/8; grid-row: 1; aspect-ratio: 16/10; }
+  .proj-2 { grid-column: 8/13; grid-row: 1; }
+  .proj-3 { grid-column: 1/5; grid-row: 2; aspect-ratio: 4/3; }
+  .proj-4 { grid-column: 5/9; grid-row: 2; }
+  .proj-5 { grid-column: 9/13; grid-row: 2; }
+
+  .proj-inner {
+    width: 100%; height: 100%;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    position: relative;
+  }
+  .proj-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .proj:hover .proj-bg { transform: scale(1.04); }
+  .proj-bg-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+  .proj-bg-2 { background: linear-gradient(135deg, #2d1b00 0%, #5c3600 100%); }
+  .proj-bg-3 { background: linear-gradient(135deg, #0d2818 0%, #1a4731 100%); }
+  .proj-bg-4 { background: linear-gradient(135deg, #1a0d2e 0%, #2d1b4e 100%); }
+  .proj-bg-5 { background: linear-gradient(135deg, #2e0d0d 0%, #4e1b1b 100%); }
+  .proj-overlay {
+    position: absolute; inset: 0;
+    background: rgba(200,241,53,0.08);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .proj-meta { position: relative; z-index: 1; }
+  .proj-cat {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 6px;
+  }
+  .proj-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+
+  /* DEPOIMENTOS */
+  .depoimentos {
+    padding: 120px 48px;
+    background: var(--dark2);
+  }
+  .dep-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--mid);
+    max-width: 1200px;
+    margin: 64px auto 0;
+  }
+  .dep-card {
+    background: var(--dark2);
+    padding: 40px 36px;
+  }
+  .dep-quote {
+    font-size: 32px;
+    color: var(--lime);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .dep-text {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .dep-author { display: flex; align-items: center; gap: 14px; }
+  .dep-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .av1 { background: rgba(200,241,53,0.15); color: var(--lime); }
+  .av2 { background: rgba(58,245,192,0.15); color: var(--accent2); }
+  .av3 { background: rgba(255,92,58,0.15); color: var(--accent); }
+  .dep-name { font-weight: 500; font-size: 14px; }
+  .dep-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* CONTATO */
+  .contato {
+    padding: 120px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contato-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+  }
+  .contato-title em { font-style: italic; color: var(--lime); }
+  .contato-sub {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .contato-links { display: flex; flex-direction: column; gap: 16px; }
+  .contato-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s, gap 0.2s;
+  }
+  .contato-link:hover { opacity: 1; gap: 20px; }
+  .contato-link-icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form input,
+  .form textarea {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    padding: 16px 18px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form input::placeholder,
+  .form textarea::placeholder { color: var(--muted); }
+  .form input:focus,
+  .form textarea:focus { border-color: var(--lime); }
+  .form textarea { resize: none; height: 140px; }
+  .form-submit {
+    background: var(--lime);
+    color: var(--dark);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    border: none;
+    padding: 18px 32px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,241,53,0.25); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+  .footer-logo span { color: var(--lime); }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-social {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .footer-social:hover { color: var(--lime); border-color: rgba(200,241,53,0.4); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Up<span>Five7</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Fale Conosco</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+
+  <div class="hero-tag">Marketing &amp; Conteúdo Digital</div>
+
+  <h1 class="hero-title">
+    Sua marca<br>
+    <em>amplificada</em><br>
+    <span class="stroke">digitalmente</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Criamos <strong>estratégias de conteúdo</strong> que conectam marcas a pessoas — com criatividade, dados e muito propósito.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">Ver projetos →</a>
+      <a href="#servicos" class="btn-ghost">Como trabalhamos ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-number">UpFive7 © 2025</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="dot"></span>Estratégia de Conteúdo</span>
+    <span class="marquee-item"><span class="dot"></span>Social Media</span>
+    <span class="marquee-item"><span class="dot"></span>SEO &amp; Performance</span>
+    <span class="marquee-item"><span class="dot"></span>Branding Digital</span>
+    <span class="marquee-item"><span class="dot"></span>Gestão de Tráfego</span>
+    <span class="marquee-item"><span class="dot"></span>Email Marketing</span>
+    <span class="marquee-item"><span class="dot"></span>Copywriting</span>
+    <span class="marquee-item"><span class="dot"></span>Estratégia de Conteúdo</span>
+    <span class="marquee-item"><span class="dot"></span>Social Media</span>
+    <span class="marquee-item"><span class="dot"></span>SEO &amp; Performance</span>
+    <span class="marquee-item"><span class="dot"></span>Branding Digital</span>
+    <span class="marquee-item"><span class="dot"></span>Gestão de Tráfego</span>
+    <span class="marquee-item"><span class="dot"></span>Email Marketing</span>
+    <span class="marquee-item"><span class="dot"></span>Copywriting</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="sobre">
+  <div>
+    <div class="sobre-label">Quem somos</div>
+    <h2 class="sobre-title">Somos a agência que faz<br>seu conteúdo <em>trabalhar</em></h2>
+    <p class="sobre-text">A <strong>UpFive7</strong> nasceu da crença de que marketing digital vai muito além de posts bonitos. Somos estrategistas, criadores e analistas que unem <strong>criatividade + dados</strong> para gerar resultados reais.</p>
+    <p class="sobre-text">Trabalhamos com marcas que querem mais do que visibilidade — querem <strong>crescimento sustentável</strong> e presença digital que converte.</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">+120</div>
+      <div class="stat-label">Projetos entregues</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Clientes satisfeitos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">5x</div>
+      <div class="stat-label">Crescimento médio em alcance</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Anos no mercado digital</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="servicos">
+  <div class="section-header">
+    <div>
+      <div class="section-label">O que fazemos</div>
+      <h2 class="section-title">Soluções que <em>movem</em><br>o ponteiro</h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <span class="service-num">01</span>
+      <div class="service-name">Social Media</div>
+      <div class="service-desc">Gestão completa das redes sociais com estratégia, criação de conteúdo, agendamento e análise de resultados.</div>
+      <div class="service-tags">
+        <span class="tag">Instagram</span>
+        <span class="tag">LinkedIn</span>
+        <span class="tag">TikTok</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <span class="service-num">02</span>
+      <div class="service-name">Conteúdo &amp; Copy</div>
+      <div class="service-desc">Textos que vendem, engajam e constroem autoridade. Blog, landing pages, emails e roteiros de vídeo.</div>
+      <div class="service-tags">
+        <span class="tag">Blog</span>
+        <span class="tag">Email</span>
+        <span class="tag">Vídeo</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <span class="service-num">03</span>
+      <div class="service-name">Tráfego Pago</div>
+      <div class="service-desc">Campanhas de performance no Meta Ads e Google Ads otimizadas para maximizar ROI e reduzir custo por lead.</div>
+      <div class="service-tags">
+        <span class="tag">Meta Ads</span>
+        <span class="tag">Google Ads</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <span class="service-num">04</span>
+      <div class="service-name">SEO &amp; Blog</div>
+      <div class="service-desc">Estratégia de conteúdo orgânico que posiciona sua marca nas primeiras posições do Google.</div>
+      <div class="service-tags">
+        <span class="tag">On-page</span>
+        <span class="tag">Off-page</span>
+        <span class="tag">Local SEO</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <span class="service-num">05</span>
+      <div class="service-name">Branding Digital</div>
+      <div class="service-desc">Identidade visual coerente em todos os canais: paleta, tipografia, tom de voz e guia de marca.</div>
+      <div class="service-tags">
+        <span class="tag">Visual</span>
+        <span class="tag">Tom de voz</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <span class="service-num">06</span>
+      <div class="service-name">Dados &amp; Relatórios</div>
+      <div class="service-desc">Dashboards claros e relatórios mensais que mostram exatamente onde seu investimento está gerando retorno.</div>
+      <div class="service-tags">
+        <span class="tag">Analytics</span>
+        <span class="tag">KPIs</span>
+        <span class="tag">Dashboard</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio" class="portfolio">
+  <div class="section-header" style="margin-bottom:0">
+    <div>
+      <div class="section-label">Portfólio</div>
+      <h2 class="section-title">Trabalhos que<br><em>falam por si</em></h2>
+    </div>
+  </div>
+  <div class="portfolio-grid">
+    <div class="proj proj-1">
+      <div class="proj-inner">
+        <div class="proj-bg proj-bg-1"></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-meta">
+          <div class="proj-cat">Social Media · 2024</div>
+          <div class="proj-name">Campanha de lançamento<br>Marca X — +340% de alcance</div>
+        </div>
+      </div>
+    </div>
+    <div class="proj proj-2">
+      <div class="proj-inner">
+        <div class="proj-bg proj-bg-2"></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-meta">
+          <div class="proj-cat">Tráfego Pago · 2024</div>
+          <div class="proj-name">E-commerce Moda<br>ROAS 8x em 60 dias</div>
+        </div>
+      </div>
+    </div>
+    <div class="proj proj-3">
+      <div class="proj-inner">
+        <div class="proj-bg proj-bg-3"></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-meta">
+          <div class="proj-cat">SEO · 2023</div>
+          <div class="proj-name">Blog B2B<br>0 a 50k visitas/mês</div>
+        </div>
+      </div>
+    </div>
+    <div class="proj proj-4">
+      <div class="proj-inner">
+        <div class="proj-bg proj-bg-4"></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-meta">
+          <div class="proj-cat">Branding · 2023</div>
+          <div class="proj-name">Rebranding Digital<br>Consultoria Financeira</div>
+        </div>
+      </div>
+    </div>
+    <div class="proj proj-5">
+      <div class="proj-inner">
+        <div class="proj-bg proj-bg-5"></div>
+        <div class="proj-overlay"></div>
+        <div class="proj-meta">
+          <div class="proj-cat">Conteúdo · 2023</div>
+          <div class="proj-name">Estratégia Editorial<br>SaaS B2B</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header" style="margin-bottom:0">
+      <div>
+        <div class="section-label">Depoimentos</div>
+        <h2 class="section-title">O que nossos<br>clientes <em>dizem</em></h2>
+      </div>
+    </div>
+  </div>
+  <div class="dep-grid">
+    <div class="dep-card">
+      <div class="dep-quote">"</div>
+      <p class="dep-text">A UpFive7 transformou completamente nossa presença digital. Em 3 meses triplicamos o engajamento e as vendas pelo Instagram cresceram 80%.</p>
+      <div class="dep-author">
+        <div class="dep-avatar av1">AM</div>
+        <div>
+          <div class="dep-name">Ana Melo</div>
+          <div class="dep-role">CEO, Studio AM</div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-quote">"</div>
+      <p class="dep-text">Parceria incrível. A estratégia de conteúdo que desenvolveram para nós virou referência no setor. Profissionalismo acima da média.</p>
+      <div class="dep-author">
+        <div class="dep-avatar av2">RC</div>
+        <div>
+          <div class="dep-name">Rafael Costa</div>
+          <div class="dep-role">Diretor de Marketing, TechFlow</div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-quote">"</div>
+      <p class="dep-text">Resultado acima do esperado logo no primeiro mês. Eles entendem profundamente nosso público e criam conteúdo que realmente conecta.</p>
+      <div class="dep-author">
+        <div class="dep-avatar av3">JS</div>
+        <div>
+          <div class="dep-name">Julia Santos</div>
+          <div class="dep-role">Fundadora, Bem Viver</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div>
+    <h2 class="contato-title">Vamos criar<br>algo <em>incrível</em><br>juntos?</h2>
+    <p class="contato-sub">Estamos prontos para amplificar sua marca. Fale com a gente e vamos conversar sobre como podemos ajudar.</p>
+    <div class="contato-links">
+      <a href="mailto:oi@upfive7.com.br" class="contato-link">
+        <div class="contato-link-icon">✉</div>
+        oi@upfive7.com.br
+      </a>
+      <a href="https://wa.me/5524999999999" class="contato-link">
+        <div class="contato-link-icon">💬</div>
+        WhatsApp: (24) 9 9999-9999
+      </a>
+      <a href="#" class="contato-link">
+        <div class="contato-link-icon">📍</div>
+        Petrópolis, RJ — Brasil
+      </a>
+    </div>
+  </div>
+  <div class="form">
+    <div class="form-row">
+      <input type="text" placeholder="Seu nome">
+      <input type="email" placeholder="Seu email">
+    </div>
+    <input type="text" placeholder="Nome da empresa">
+    <textarea placeholder="Conta um pouco sobre seu projeto e como podemos ajudar..."></textarea>
+    <button class="form-submit">Enviar mensagem →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Up<span>Five7</span> Soluções Digitais</div>
+  <div class="footer-copy">© 2025 UpFive7. Todos os direitos reservados.</div>
+  <div class="footer-socials">
+    <a href="#" class="footer-social">in</a>
+    <a href="#" class="footer-social">ig</a>
+    <a href="#" class="footer-social">be</a>
+  </div>
+</footer>
+
+<script>
+  // Apenas o IntersectionObserver para animações de entrada (compatível com TinyMCE)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.sobre, .service-card, .dep-card, .proj').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
